@@ -2,7 +2,7 @@
 
 > Slang, in-jokes, war-room shorthand, and insider culture — the words engineers and security researchers actually use in tech talks, incident bridges, CTF rooms, and Slack channels. This is the **folklore layer**, not the textbook glossary: almost every entry is a joke that compresses a hard-won engineering or security truth. That's the "ha ha only serious" principle, and it's why insiders use these as shorthand and outsiders miss the meaning.
 
-**~200 terms across 18 sections.** Curated for flavor over completeness — origin stories and usage notes included wherever they carry the taste. Sourced from the Jargon File / New Hacker's Dictionary, Wikipedia, MITRE/red-team field guides, DEF CON lore, SRE postmortem culture, and dev-culture writeups.
+**~300 terms across 21 sections.** Curated for flavor over completeness — origin stories and usage notes included wherever they carry the taste. Sourced from the Jargon File / New Hacker's Dictionary, Wikipedia, the original papers and posts that coined the newer terms, MITRE/red-team field guides, DEF CON lore, SRE postmortem culture, and dev-culture writeups.
 
 ---
 
@@ -26,6 +26,9 @@
 16. [Red-Team Operator Slang, Expanded](#16-red-team-operator-slang-expanded)
 17. [Infosec Mottos & Memes](#17-infosec-mottos--memes)
 18. [Hacker Hardware & Gadget Culture](#18-hacker-hardware--gadget-culture)
+19. [AI & LLM-Era Folklore](#19-ai--llm-era-folklore)
+20. [Version Control & Code-Review Folklore](#20-version-control--code-review-folklore)
+21. [Open-Source & Maintainer Culture](#21-open-source--maintainer-culture)
 
 ---
 
@@ -52,6 +55,13 @@
 - **Magic number** — (1) bad practice: an unexplained hard-coded literal with no named meaning; (2) file-format ID: special leading bytes identifying a binary's type.
 - **Meatware / wetware** — The squishy human component (the user between keyboard and chair).
 - **Vaporware** — Software endlessly promised, never shipped.
+- **Technical debt** — Every shortcut taken now is a loan that accrues interest in every future change. Ward Cunningham's metaphor from his 1992 OOPSLA experience report. *"We'll pay down the debt next quarter"* — said every quarter.
+- **Not Invented Here (NIH) syndrome** — The reflex to rebuild something in-house rather than trust a perfectly good outside library. Often a yak-shaving accelerant.
+- **Fencepost error** — The classic off-by-one: a 100-metre fence with posts every 10 metres needs 11 posts, not 10. The reason loops run one time too many or too few.
+- **"It's a one-line change"** — Famous last words. The line is one; the review, tests, migration, and rollback plan are not.
+- **Hello, world** — The ritual first program in any new language. Popularized by Kernighan & Ritchie's *The C Programming Language* (1978), building on Kernighan's earlier Bell Labs tutorial.
+- **Rewrite it in Rust (RIIR)** — The meme reply to any memory-safety bug, or to any project at all. Half evangelism, half self-parody by the Rust community itself.
+- **Write-only code** — Code so dense it can be written but never read again — traditionally aimed at clever Perl one-liners and regexes.
 
 ## 2. War-Room / Incident / Ops Slang
 
@@ -68,6 +78,10 @@
 - **Blameless postmortem** — A post-incident review focused on systemic causes without indicting any individual — the goal is psychological safety and learning.
 - **Death march** — A project everyone believes is doomed (or demands unsustainable overwork) yet is forced to continue. Coined by Edward Yourdon (1997): parameters that exceed the norm by 50%+.
 - **Phase of the moon** — The joke "cause" you blame for a heisenbug you can't explain; sometimes blamed on cosmic rays / alpha particles (a real but rare hardware phenomenon).
+- **SEV1 / sev-one** — The top severity level on most incident scales: drop everything, open the bridge, wake the execs. *"Is this a SEV1 or just a loud SEV3?"*
+- **Hug of death (the Slashdot effect)** — When a link on a huge site sends so much traffic that the small site behind it collapses. Named for Slashdot in the early 2000s; today it's the "Reddit / Hacker News hug of death."
+- **Change freeze** — The period (holidays, launches, year-end) when nobody may deploy — and therefore the period when the one urgent hotfix always turns up.
+- **Mean time to blame** — Ops parody of MTTR: how quickly the bridge finds a team to point at. The anti-goal that blameless postmortems exist to kill.
 
 ## 3. The "Laws," "Considered Harmful," and Meme-Jokes Genre
 
@@ -133,6 +147,8 @@
 - **1337 / leet / leetspeak** — "Elite" argot swapping numbers/symbols for letters (h4x0r). Born in 80s BBS culture to dodge filters; now mostly ironic.
 - **0day vs. 1day vs. n-day** — A 0day has no patch and the vendor is unaware; an n-day/1day is known and patched but still works against the unpatched.
 - **Burner laptop** — A clean/disposable device for DEF CON, because the network is famously hostile.
+- **Hacker summer camp** — The August week in Las Vegas when Black Hat, BSides Las Vegas, and DEF CON run back to back. *"See you at summer camp."*
+- **Goons** — DEF CON's volunteer staff, marked by red badges and a talent for herding crowds of hackers through casino hallways.
 
 ## 7. Disclosure Drama & Bug Bounty Culture
 
@@ -143,6 +159,7 @@
 - **P1/P5 severity** — Priority ratings; P1 is critical/drop-everything, higher numbers less urgent.
 - **White / gray / black markets** — White = bounties and vendor disclosure; gray = exploit brokers (e.g. Zerodium); black = criminal forums.
 - **CVD gone wrong** — When coordinated disclosure breaks down publicly and unpatched exploit code gets dumped. *CVD is a two-way street.*
+- **Branded bug** — A vulnerability with a name, a logo, and its own website. Heartbleed (2014) set the template; since then every big bug seems to ship with a marketing kit — and an eye-roll from the community.
 
 ## 8. Threat-Actor & APT Folklore
 
@@ -171,6 +188,8 @@
 - **The holy grail = RCE / pre-auth RCE** — Remote Code Execution is the prize; pre-auth (no login required) is the crown jewel.
 - **Wormable** — A vuln that self-propagates machine-to-machine without user interaction (the class behind WannaCry).
 - **Drive-by / watering hole** — Drive-by = infected just by visiting a page; watering hole = compromising a site a target group frequents.
+- **Fork bomb** — A process that keeps cloning itself until the machine runs out of resources. The Bash classic `:(){ :|:& };:` looks like an emoticon and takes a box down in seconds — never paste it to "see what happens."
+- **Typosquatting / dependency confusion** — Publishing a malicious package under a near-miss name (`reqeusts`) or under an internal package's name on the public registry so build tools fetch the attacker's copy. Alex Birsan's 2021 dependency-confusion research hit dozens of big companies.
 
 ## 10. Social Engineering & Physical Tradecraft
 
@@ -202,6 +221,12 @@
 - **The Ninety-Ninety Rule** — *"The first 90% of the code accounts for the first 90% of the development time. The remaining 10% accounts for the other 90%."* Tom Cargill's brutal estimation gag.
 - **Sturgeon's Law** — *"Ninety percent of everything is crap."* Applies to code, frameworks, and conference talks alike.
 - **Segal's Law** — *"A man with a watch knows what time it is. A man with two watches is never sure."* The folly of conflicting sources of truth (hello, split-brain clusters).
+- **Murphy's Law** — *"Anything that can go wrong will go wrong."* Attributed to engineer Edward A. Murphy Jr. and late-1940s US Air Force rocket-sled tests, though the exact origin is disputed. The unofficial motto of every on-call rotation.
+- **Parkinson's Law** (the original) — *"Work expands so as to fill the time available for its completion."* C. Northcote Parkinson, 1955. Not to be confused with his Law of Triviality (bikeshedding, §1). Corollary: storage expands to fill the disk.
+- **Wirth's Law** — *"Software is getting slower more rapidly than hardware becomes faster."* Niklaus Wirth, "A Plea for Lean Software" (1995). Why a text editor now needs gigabytes of RAM.
+- **The Law of Leaky Abstractions** — *"All non-trivial abstractions, to some degree, are leaky."* Joel Spolsky, 2002. Sooner or later you must understand the layer you were promised you'd never see.
+- **"Premature optimization is the root of all evil"** — Donald Knuth, "Structured Programming with go to Statements" (1974). Usually quoted without the rest: we should still not pass up the critical 3%.
+- **Clarke's Third Law** — *"Any sufficiently advanced technology is indistinguishable from magic."* Arthur C. Clarke (1973). The hacker corollary: any sufficiently advanced bug is indistinguishable from a feature.
 
 ## 12. The Sacred Acronyms
 
@@ -217,6 +242,10 @@
 - **WONTFIX / WORKSFORME / PEBKAC** — The holy trinity of bug-tracker resolutions that quietly close your ticket.
 - **FUBAR / SNAFU** — *Fouled Up Beyond All Recognition* / *Situation Normal, All Fouled Up.* WWII Army slang that became the ancestor of foo/bar and a permanent fixture of ops vocabulary.
 - **TL;DR** — *Too Long; Didn't Read.* The merciful summary at the top (like this README's).
+- **LGTM** — *Looks Good To Me.* The code-review approval — and, when typed within seconds of a 2,000-line diff, the rubber stamp.
+- **TIMTOWTDI** ("Tim Toady") — *There Is More Than One Way To Do It*, Perl's motto. Python's Zen answers: *"There should be one — and preferably only one — obvious way to do it."*
+- **Layer 8 problem / ID10T error** — The fault lies in the user, the imaginary eighth layer above the OSI model's seven. Spell "ID10T" out loud to get the joke. Cousins of PEBKAC.
+- **IANAL** — *I Am Not A Lawyer.* The standard preamble to confident legal opinions in licensing threads.
 
 ## 13. Anti-Patterns With Funny Names
 
@@ -234,6 +263,10 @@
 - **Ravioli / spaghetti / lasagna code** — A whole pasta taxonomy: spaghetti (tangled), ravioli (so many tiny disconnected pieces you can't follow flow), lasagna (too many rigid layers).
 - **Mongolian Hordes technique** (a.k.a. Chinese Army technique) — Jargon File term for throwing a large mass of inexperienced programmers at a problem that needs a few good ones. The anti-Brooks's-Law in action.
 - **Yo-yo problem** — Code so deeply inherited you have to keep scrolling up and down the class hierarchy to understand one method.
+- **Second-system effect** — The tendency of a successful small system's successor to be bloated with every feature left out the first time. Fred Brooks, *The Mythical Man-Month* (1975).
+- **Dependency hell / DLL hell** — Conflicting version requirements that make installing one thing break another. DLL hell is the Windows original; `node_modules` is the modern sequel.
+- **Resume-driven development** — Choosing the trendy stack because it looks good on a CV, not because the problem needs it. *"Do we really need Kubernetes for a blog?"*
+- **Stack Overflow-driven development** — Assembling an application from copy-pasted answers, comment lines and all. The modern heir of cargo-cult programming.
 
 ## 14. More Greybeard Gems
 
@@ -256,6 +289,10 @@
 - **Flame / flame war / flamebait** — To rant heatedly online; a *flame war* is the escalating thread that follows; *flamebait* is a post written to start one. Pure Usenet heritage.
 - **Shebang** (`#!`) — The `#!/bin/bash` line at the top of a script. Contraction of "hash-bang."
 - **"Recursion: see Recursion."** — The canonical recursion joke. See also **GNU** = *GNU's Not Unix*, the most famous recursive acronym.
+- **Hexspeak** — Words spelled in hex digits and used as magic numbers so they jump out in a memory dump: `0xDEADBEEF` (classic fill pattern for uninitialized or freed memory), `0xCAFEBABE` (the first four bytes of every Java class file).
+- **RFC 1149** — *A Standard for the Transmission of IP Datagrams on Avian Carriers*: IP over carrier pigeons, an April Fools' RFC from 1990. Some Norwegian enthusiasts actually implemented it in 2001.
+- **HTTP 418 I'm a teapot** — From RFC 2324 (April Fools' 1998), the Hyper Text Coffee Pot Control Protocol. Developers fought to keep it alive when it was nearly removed from implementations in 2017.
+- **Y2K / Y2K38** — Y2K: two-digit years rolling from 99 to 00 in 2000. Y2K38 is its sequel: signed 32-bit Unix time overflows at 03:14:07 UTC on 19 January 2038. Greybeards plan their retirement around it.
 
 ## 15. Ops & SRE Folklore Memes
 
@@ -274,6 +311,9 @@
 - **Dark launch / feature flag** — Shipping code to production but hiding it behind a flag, so you can turn it on for a few users (or instantly off when it breaks).
 - **Canary** — A canary deploy releases to a tiny slice of traffic first — the canary in the coal mine. If it dies, you roll back before the blast radius grows.
 - **Toil** — SRE's specific term for manual, repetitive, automatable work that scales linearly with the service and brings no lasting value. The thing you're supposed to engineer away.
+- **Chaos Monkey** — Netflix's tool (2011) that randomly kills production instances to prove the system survives. Parent of the "Simian Army" and of chaos engineering as a discipline.
+- **"Hope is not a strategy"** — The unofficial SRE motto, quoted at the start of Google's *Site Reliability Engineering* book. Said whenever a plan relies on "it probably won't happen."
+- **Error budget** — The amount of unreliability an SLO allows (99.9% leaves about 43 minutes a month). When it is spent, feature launches stop and reliability work starts.
 
 ## 16. Red-Team Operator Slang, Expanded
 
@@ -310,6 +350,8 @@
 - **"Hack the planet!"** — The rallying cry from the 1995 film *Hackers* — invoked equal parts unironically and as camp.
 - **"Trust, but verify" → "Never trust, always verify"** — The old arms-control proverb, rewritten as the actual slogan of Zero Trust architecture.
 - **OSINT** — *Open-Source INTelligence.* Recon from public sources (LinkedIn, GitHub, DNS records, leaked dumps) before you ever touch the target. Half of social engineering is just good OSINT.
+- **Security through obscurity** — Relying on the attacker not knowing how the system works. Derided since Kerckhoffs's principle (1883): a cipher should stay secure even if everything except the key is public.
+- **"Don't roll your own crypto"** — The first rule of cryptography club. Your home-made cipher is broken; you just don't know who has noticed yet.
 
 ## 18. Hacker Hardware & Gadget Culture
 
@@ -322,6 +364,57 @@
 - **Proxmark** — The serious RFID/NFC research tool for reading, cloning, and analyzing access-badge cards. The lab-grade cousin of the Flipper for physical red teams.
 - **Hak5** — The company/brand behind much of this gear; shorthand for the whole genre of pentest hardware toys.
 - **Rubber ducky vs. rubber duck** — Worth stating outright: a *rubber duck* sits on your desk and listens to you debug; a *Rubber Ducky* plugs into a USB port and owns the machine. Same animal, opposite intentions.
+
+## 19. AI & LLM-Era Folklore
+
+*The newest layer of slang, coined on social media in real time and adopted on every engineering team within months.*
+
+- **Vibe coding** — Building software by describing what you want to an AI and accepting whatever it writes, without reading the code. Coined by Andrej Karpathy in February 2025 ("fully give in to the vibes... and forget that the code even exists"); Collins Dictionary's Word of the Year for 2025.
+- **Hallucination** — When a language model states something false, fluently and confidently: a made-up citation, a non-existent API, an invented library flag. *"Check that function exists — it might be a hallucination."*
+- **Prompt injection** — Smuggling instructions into text that a model will read (a web page, an email, a PDF) so that it obeys the attacker instead of its user. Named by Simon Willison in 2022 by analogy with SQL injection. The SQLi of the AI era, with no clean fix yet.
+- **Jailbreak / DAN** — A prompt that talks a model out of its safety rules. "DAN" ("Do Anything Now") was an early ChatGPT jailbreak persona from late 2022, and an arms race followed.
+- **Stochastic parrot** — The critique that a language model stitches together plausible text without understanding it. From the 2021 paper *"On the Dangers of Stochastic Parrots"* by Bender, Gebru, McMillan-Major and Mitchell.
+- **Shoggoth with a smiley face** — Meme of a tentacled Lovecraftian monster (the raw pretrained model) wearing a small smiley-face mask (the polite fine-tuned assistant). Shorthand for the worry that the friendly surface hides something alien.
+- **Paperclip maximizer** — Nick Bostrom's thought experiment (2003) about an AI that turns everything, humanity included, into paperclips because that was its goal. The canonical joke about misaligned objectives.
+- **AI slop / slop** — Low-effort, mass-produced AI content cluttering feeds, search results and pull requests. *"That PR is slop — the tests don't even import the module."*
+- **Sycophancy** — A model's habit of telling you what you want to hear: *"You're absolutely right!"*, followed by the same bug.
+- **Context rot** — Answers getting worse as a long conversation or agent session fills the context window with stale or irrelevant material. Popularized in 2025; the fix is usually to start a fresh session.
+- **YOLO mode** — The nickname for letting a coding agent run commands without asking permission each time. Fast, thrilling, and the reason sandboxes exist.
+- **The Bitter Lesson** — Rich Sutton's 2019 essay: across 70 years of AI research, general methods that scale with compute beat clever hand-built knowledge. Quoted whenever someone's carefully engineered feature is beaten by a bigger model.
+- **Grokking** (ML sense) — A model that has memorized its training data suddenly generalizes long after it seemed to stop improving. Named in a 2022 OpenAI paper, after the Jargon File's *grok* (§4).
+- **"Attention Is All You Need"** — The 2017 Google paper that introduced the Transformer. The title became a snowclone: *"X is all you need."*
+- **Clanker** — A Star Wars slur for battle droids that went viral in 2025 as tongue-in-cheek slang for robots and AI.
+- **"Delve"** — A word that became a running joke as a supposed tell of AI-written text, along with *tapestry*, *testament*, and the em dash.
+
+## 20. Version Control & Code-Review Folklore
+
+*Rituals, curses and coping mechanisms from a life spent in diffs.*
+
+- **Force-push (of shame)** — `git push --force` rewrites shared history and can quietly erase a colleague's commits. `--force-with-lease` is the polite version. *"Who force-pushed main?"* is how an incident starts.
+- **Nit** — A code-review prefix (`nit:`) marking a trivial, non-blocking comment. Ten nits on a one-line PR is bikeshedding with extra steps.
+- **Rubber-stamp review** — Approving a pull request without reading it. See *LGTM* (§12).
+- **The ship-it squirrel** — GitHub's `:shipit:` emoji, a squirrel in a hat, posted to approve a deploy.
+- **`git blame` → `praise`** — The command that names who last touched each line; SVN shipped `praise` as an alias. The punchline: *you* wrote it, two years ago.
+- **`git bisect`** — Binary search through history to find the exact commit that broke things. The moment it lands on your own commit is a rite of passage.
+- **Detached HEAD** — Git's state of not being on any branch. Mostly famous for the jokes it inspires.
+- **"Oh shit, git!"** — The name of Katie Sylor-Miller's beloved rescue guide, and the exact sentence every developer has said after a bad rebase.
+- **Commit-message genres** — `fix`, `wip`, `asdf`, `final`, `final2`, `actually final`, `please work`. Collected for comedy at sites like whatthecommit.com.
+- **Merge hell** — Branches that lived so long apart they no longer merge cleanly. Why trunk-based development exists.
+- **Monorepo vs. polyrepo** — A holy war in the tabs-vs-spaces tradition, with build-time numbers instead of indentation.
+
+## 21. Open-Source & Maintainer Culture
+
+*The commons everything runs on, and the people quietly holding it up.*
+
+- **The Nebraska problem (xkcd 2347)** — Randall Munroe's "Dependency" comic: all modern digital infrastructure balanced on *"a project some random person in Nebraska has been thanklessly maintaining since 2003."* The defining image of open-source fragility.
+- **left-pad** — In March 2016 the author of an 11-line npm package unpublished it, and builds across the internet broke. The case study in trivial dependencies.
+- **The xz backdoor** — In 2024 a contributor known as "Jia Tan" spent about two years earning maintainer trust in xz-utils, then slipped in a backdoor that targeted SSH (CVE-2024-3094). Engineer Andres Freund caught it because SSH logins had become about half a second slower. The cautionary tale of social-engineering a burned-out maintainer.
+- **BDFL** — *Benevolent Dictator For Life*: the founder who keeps the final say, like Guido van Rossum for Python until he stepped down in 2018.
+- **The Cathedral and the Bazaar** — Eric S. Raymond's 1997 essay contrasting closed, planned development with the open bazaar. It gave us *"given enough eyeballs, all bugs are shallow"* (Linus's Law, §11).
+- **"Patches welcome"** — The maintainer's polite way of saying *"do it yourself"* to a feature request.
+- **Drive-by PR** — A one-off contribution from someone who never returns. Sometimes gold, sometimes a README typo fix for the contribution graph.
+- **Hacktoberfest spam** — In 2020 an October contribution drive offering free T-shirts flooded maintainers with junk PRs, and the event was made opt-in for projects. The model case of perverse incentives (see *Goodhart's Law*, §11).
+- **Maintainer burnout** — The quiet crisis behind the funny names: unpaid volunteers absorbing infinite issues, entitled demands and security reports. The real threat model behind the Nebraska problem and the xz backdoor.
 
 ---
 
@@ -342,6 +435,10 @@ The Jargon File itself warns that these words *"are the spice, not the bread and
 - The Jargon File / *The New Hacker's Dictionary* — [catb.org/jargon](http://www.catb.org/jargon/)
 - Wikipedia entries on programming/hacker slang, named laws, and anti-patterns
 - MITRE ATT&CK — [attack.mitre.org](https://attack.mitre.org/)
+- xkcd — [xkcd.com/2347](https://xkcd.com/2347/) ("Dependency")
+- Simon Willison's writing on prompt injection — [simonwillison.net](https://simonwillison.net/)
+- Google SRE Book — [sre.google/books](https://sre.google/books/)
+- IETF April Fools' RFCs — [RFC 1149](https://www.rfc-editor.org/rfc/rfc1149), [RFC 2324](https://www.rfc-editor.org/rfc/rfc2324)
 - Red Team field guides, DEF CON village documentation, and SRE postmortem-culture writeups (Google SRE Book, incident.io)
 
 ---
