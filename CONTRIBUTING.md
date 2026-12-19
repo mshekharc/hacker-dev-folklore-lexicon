@@ -12,3 +12,6 @@ Avoid filler. If a term is just a formal technical definition with no cultural
 charge, it belongs in a normal glossary, not here.
 
 Open an issue to propose additions, or send a PR editing `README.md`.
+
+Before sending a PR, run `python scripts/check_lexicon.py`: it checks the table of
+contents links, duplicate terms, and the `- **Term** — gloss` entry format. CI runs it too.
